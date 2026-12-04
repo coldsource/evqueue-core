@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.0)
+cmake_minimum_required(VERSION 3.10...4.0)
 
 set(EVQUEUE_VERSION "3.3")
 
@@ -223,21 +223,25 @@ target_link_libraries(evqueue_agent pthread)
 ADD_CUSTOM_TARGET(man ALL)
 ADD_CUSTOM_COMMAND(
   TARGET man
+  POST_BUILD
   COMMAND gzip -9n ${CMAKE_CURRENT_SOURCE_DIR}/src/evqueue.8 --stdout >${CMAKE_CURRENT_BINARY_DIR}/evqueue.8.gz
 )
 
 ADD_CUSTOM_COMMAND(
   TARGET man
+  POST_BUILD
   COMMAND gzip -9n ${CMAKE_CURRENT_SOURCE_DIR}/src/evqueue_wfmanager.8 --stdout >${CMAKE_CURRENT_BINARY_DIR}/evqueue_wfmanager.8.gz
 )
 
 ADD_CUSTOM_COMMAND(
   TARGET man
+  POST_BUILD
   COMMAND gzip -9n ${CMAKE_CURRENT_SOURCE_DIR}/src/evqueue_api.8 --stdout >${CMAKE_CURRENT_BINARY_DIR}/evqueue_api.8.gz
 )
 
 ADD_CUSTOM_COMMAND(
   TARGET man
+  POST_BUILD
   COMMAND gzip -9n ${CMAKE_CURRENT_SOURCE_DIR}/src/evqueue_agent.8 --stdout >${CMAKE_CURRENT_BINARY_DIR}/evqueue_agent.8.gz
 )
 
